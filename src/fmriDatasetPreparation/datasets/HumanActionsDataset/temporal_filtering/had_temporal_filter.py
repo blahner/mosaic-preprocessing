@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv()
 import numpy as np
 import os
 import warnings
@@ -102,7 +104,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("-s", "--subject", type=int, required=True, help="The subject from 1-8 that you wish to process")
     parser.add_argument("-t", "--task", type=str, required=True, help="What task (action) to analyze)")
-    parser.add_argument("-d", "--dataset_root", default="/data/vision/oliva/scratch/datasets/HumanActionsDataset", help="The root path to the dataset directory")
+    dataset_root_default = os.path.join(os.getenv("DATASETS_ROOT", "/default/path/to/datasets"),"HumanActionsDataset") #use default if DATASETS_ROOT env variable is not set.
+    parser.add_argument("-d", "--dataset_root", default=dataset_root_default, help="The root path to the dataset directory. Specifying path here overwrites environment variable.")
     parser.add_argument("-v", "--verbose", action="store_true", help="Print verbose")
     args = parser.parse_args()
     """

@@ -42,17 +42,21 @@ def main(args):
         if not os.path.exists(fmri_output_path):
             os.makedirs(fmri_output_path)
 
-        numruns = len(glob.glob(os.path.join(args.dataset_root, "derivatives","fmriprep",subject, session, "func", f"{subject}_{session}_task-{args.task}_run-*_desc-confounds_timeseries.tsv")))
+        #the 5000scenes runs have a run-XX label but the localizer (one run per session) does not, so take each
+        #run's filename body (e.g., 'task-5000scenes_run-01' or 'task-localizer') from the confounds files that exist
+        confound_files = sorted(glob.glob(os.path.join(args.dataset_root, "derivatives","fmriprep",subject, session, "func", f"{subject}_{session}_task-{args.task}_*desc-confounds_timeseries.tsv")))
+        numruns = len(confound_files)
         if numruns == 0:
             if args.verbose:
                 print(f"No runs found in {subject} {session} task {args.task}. Skipping to next session")
         else:
             if args.verbose:
                 print(f"Found {numruns} runs in {subject} {session} task {args.task}. Performing temporal filtering")
-        for run in range(1, numruns+1): #each run is temporally filtered independently
-            print(f"starting {subject} {session} task {args.task} run {run}")
+        for confound_file in confound_files: #each run is temporally filtered independently
+            run = os.path.basename(confound_file).replace(f"{subject}_{session}_", "").replace("_desc-confounds_timeseries.tsv", "")
+            print(f"starting {subject} {session} {run}")
             #load nuissance regressors
-            confounds = pd.read_table(os.path.join(args.dataset_root, "derivatives", "fmriprep", subject, session, "func", f"{subject}_{session}_task-{args.task}_run-{run:02}_desc-confounds_timeseries.tsv"))
+            confounds = pd.read_table(confound_file)
             confounds_select = confounds.loc[:,COI] #(numscans_interp, numregressors)
             motion_regressors = np.array(confounds_select)
             if (~np.isfinite(motion_regressors)).sum() > 0:
@@ -60,9 +64,9 @@ def main(args):
 
             #path to timeseries file from fmriprep output
             func_root = os.path.join(args.dataset_root, 'derivatives', 'fmriprep', subject, session, 'func')
-            cifti_ts_path = os.path.join(func_root, f'{subject}_{session}_task-{args.task}_run-{run:02}_space-fsLR_den-91k_bold.dtseries.nii')
+            cifti_ts_path = os.path.join(func_root, f'{subject}_{session}_{run}_space-fsLR_den-91k_bold.dtseries.nii')
 
-            cifti_ts_clean_path = os.path.join(fmri_output_path, f'{subject}_{session}_task-{args.task}_run-{run:02}_space-fsLR_den-91k_bold_clean.dtseries.nii')
+            cifti_ts_clean_path = os.path.join(fmri_output_path, f'{subject}_{session}_{run}_space-fsLR_den-91k_bold_clean.dtseries.nii')
 
             tmpdir = os.path.join(fmri_output_path, "tmp")
             input_nifti = os.path.join(tmpdir,'func_fnifti.nii.gz') #create a fake nifti
