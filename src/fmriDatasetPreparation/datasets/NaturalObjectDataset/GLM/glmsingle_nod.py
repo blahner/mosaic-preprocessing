@@ -170,7 +170,8 @@ def main(args):
                 else:
                     nuissance_regressors.append(np.hstack(nuissance_list))
             else:
-                nuissance_regressors.append(np.array([]))
+                #None, not an empty array: GLMsingle 1.2's glm_estimatemodel skips runs whose extra regressors are an empty array, then indexes past the end of its per-run list
+                nuissance_regressors.append(None)
 
     #create the design matrix for all runs in the combined sessions
     for count, _ in enumerate(range(1,len(data)+1)):
