@@ -1,5 +1,5 @@
 set -e
-export ROOT=${PROJECT_ROOT}/src/fmriDatasetPreparation/NaturalObjectDataset/temporal_filtering
+export ROOT=${PROJECT_ROOT}/src/fmriDatasetPreparation/datasets/NaturalObjectDataset/temporal_filtering
 for subj in {10..30}; do
     echo "Running temporal filtering for sub-${subj}"
     uv run --project "${PROJECT_ROOT}" python ${ROOT}/nod_temporal_filter.py -s ${subj} -t 'imagenet'
