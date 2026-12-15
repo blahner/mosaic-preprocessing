@@ -15,6 +15,9 @@ Generate a subject's hdf5 file that contains beta estimates, noise ceilings, and
 """
 
 project_root = os.getenv("PROJECT_ROOT")
+#pipeline versions written to each hdf5 file's attributes. Update these if the preprocessing or beta estimation is rerun with a different version.
+PREPROCESSING_PIPELINE = "fMRIPrepv25.2.5"
+BETA_PIPELINE = "GLMsinglev1.2"
 def main(args):
     # Create a file
     print(f"starting hdf5 file creation for {args.subjectID_dataset}...")
@@ -172,7 +175,7 @@ if __name__=='__main__':
                         "THINGS": "https://github.com/blahner/mosaic-preprocessing",
                         "deeprecon": "https://github.com/blahner/mosaic-preprocessing"}
 
-    pipelines = {"https://github.com/blahner/mosaic-preprocessing": {"preprocessing_pipeline": "fMRIPrepv23.2.0", "beta_pipeline": "GLMsinglev1.2"}}
+    pipelines = {"https://github.com/blahner/mosaic-preprocessing": {"preprocessing_pipeline": PREPROCESSING_PIPELINE, "beta_pipeline": BETA_PIPELINE}}
     
     #check if valid subject and dataset was entered
     if dataset not in short_to_long:
