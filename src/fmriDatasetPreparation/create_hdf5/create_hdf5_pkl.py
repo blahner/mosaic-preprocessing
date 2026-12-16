@@ -61,10 +61,9 @@ def main(args):
                 task_n_noiseceiling = core_filename.split(f"{args.subjectID_dataset}_phase-")
                 task = task_n_noiseceiling[-1].split(f'_n-{n}')[0]
 
-                if task == 'test' or task == 'artificial':
-                    phase = 'test'
-                elif task == 'train':
-                    phase = 'train'
+                #keep 'artificial' distinct from 'test' so loaders keying on the phase attr don't collide the two noise ceilings
+                if task in ('test', 'artificial', 'train'):
+                    phase = task
 
                 #load the noise ceiling data
                 response = np.load(noiseceiling_filename)

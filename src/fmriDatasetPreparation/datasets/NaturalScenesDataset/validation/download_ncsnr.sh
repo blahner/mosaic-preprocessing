@@ -1,7 +1,6 @@
 set -e
 #make sure you source your .env file before sourcing this script to access the necessary environment variables
-LOCAL_DIR="${PRs
-OJECT_ROOT}/src/fmriDatasetPreparation/datasets/NaturalScenesDataset/validation"
+LOCAL_DIR="${PROJECT_ROOT}/src/fmriDatasetPreparation/datasets/NaturalScenesDataset/validation"
 echo "LOCAL_DIR: ${LOCAL_DIR}"
 
 for sub in {01..08}; do
