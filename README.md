@@ -267,9 +267,14 @@ Note that the .hdf5 files include all single trial beta estimates. Subsequent st
 
 #### fMRI Validation
 Finally, share some preprocessing validation reports. We recommend sharing fMRIPrep's output (or the equivalent if you are using a different pipeline), noise ceiling estimates, and quality check movie summaries.
+
+fMRIPrep v23.2.0 (MOSAIC manuscript):
 - [fMRIPrep reports](https://drive.google.com/drive/folders/1HM_YeygB6IgxbGx_IalKFN66slG4Lxmo?usp=sharing)
 - [Noise ceiling estimates](https://drive.google.com/drive/folders/1CC2D9s9oI6UTaTbLdfmpp9VIPZAt9Uys?usp=sharing)
 - [preprocessing quality check movie](https://drive.google.com/drive/folders/1H0K-bM_7Z7_IO7oeg2oZfPes768Hhk6L?usp=sharing)
+
+fMRIPrep v25.2.5 (current pipeline):
+- [fMRIPrep reports, noise ceiling estimates, and quality check movies](https://drive.google.com/drive/folders/1w0QPFR4zFlxuy4r3Myx5U0dkY_3zUzLO?usp=drive_link)
 
 The quality check movies and the noise ceiling estimates are a good way to get quick looks at the fMRI data quality at various stages of preprocessing. The fMRIPrep reports offer detailed and interactive .html reports for deeper dives into preprocessing quality.
 
